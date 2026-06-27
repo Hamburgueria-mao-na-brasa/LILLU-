@@ -21,6 +21,7 @@
       <a href="#produtos">📦 Produtos</a>
       <a href="#conteudo">✍️ Conteúdo do site</a>
       <a href="#banners">🖼️ Banners</a>
+      <a href="#feedbacks-admin">💬 Feedbacks</a>
       <a href="#cadastro">➕ Novo produto</a>
       <a href="#categorias">🗂 Categorias</a>
       <a href="#pedidos">🛒 Pedidos</a>
@@ -70,6 +71,65 @@
       </div>
     </section>
 
+
+
+
+    <section class="adminPanel feedbackAdminPanel" id="feedbacks-admin">
+      <div class="panelHead">
+        <div>
+          <span class="eyebrow">Feedbacks</span>
+          <h2>Gerenciar feedbacks</h2>
+          <p>Cadastre, aprove, edite ou exclua depoimentos que aparecem no site.</p>
+        </div>
+      </div>
+
+      <form class="feedbackForm" id="feedbackForm">
+        <input type="hidden" id="feedbackEditingIndex" value="">
+        <div class="feedbackFormGrid">
+          <label>Nome do cliente
+            <input type="text" id="feedbackName" placeholder="Ex: Cliente Lilluê" required>
+          </label>
+          <label>Nota
+            <select id="feedbackStars">
+              <option value="5">5 estrelas</option>
+              <option value="4">4 estrelas</option>
+              <option value="3">3 estrelas</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="feedbackStatus">
+              <option value="Aprovado">Aprovado</option>
+              <option value="Pendente">Pendente</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Depoimento
+          <textarea id="feedbackTextInput" placeholder="Escreva o feedback da cliente..." required></textarea>
+        </label>
+
+        <label>Foto opcional do cliente ou peça
+          <input type="file" id="feedbackImageInput" accept="image/*">
+        </label>
+        <div class="feedbackPreview" id="feedbackPreview">Sem foto</div>
+
+        <div class="formActions">
+          <button class="btn primary full" type="submit" id="feedbackSaveBtn">Salvar feedback</button>
+          <button class="btn ghost full" type="button" id="feedbackCancelBtn" style="display:none;">Cancelar edição</button>
+        </div>
+      </form>
+
+      <div class="feedbackToolbar">
+        <select id="feedbackAdminFilter">
+          <option value="todos">Todos</option>
+          <option value="Aprovado">Aprovados</option>
+          <option value="Pendente">Pendentes</option>
+        </select>
+        <button class="btn danger" type="button" id="resetFeedbacksBtn">Restaurar exemplos</button>
+      </div>
+
+      <div class="feedbackAdminGrid" id="feedbackAdminGrid"></div>
+    </section>
 
 
     <section class="adminPanel bannerAdminPanel" id="banners">
@@ -241,6 +301,7 @@
           <input type="file" id="imageInput" accept="image/*" multiple />
         </label>
         <div class="preview proPreview" id="preview">Clique para enviar<br>uma ou mais imagens</div>
+<p class="fieldTip">Depois de adicionar fotos, toque no × para excluir uma imagem da peça.</p>
 
         <label>Nome do produto
           <input type="text" id="name" placeholder="Ex: Vestido Bosque Encantado" required />

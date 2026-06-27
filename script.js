@@ -28,13 +28,216 @@ const defaultSiteSettings = {
   banner1Tag: "✨ Novidades da semana",
   banner1Title: "Peças delicadas para vestir momentos especiais.",
   banner1Text: "Confira os lançamentos da Lilluê Kids e monte sua sacola com carinho.",
+  banner1Image: "assets/prod-menina-vestido.png",
   banner2Tag: "🎀 Coleção meninas",
   banner2Title: "Charme, conforto e delicadeza em cada detalhe.",
   banner2Text: "Vestidos e conjuntos selecionados para encantar.",
+  banner2Image: "assets/prod-menina-floral.png",
   banner3Tag: "⭐ Coleção meninos",
   banner3Title: "Conforto para pequenos aventureiros.",
-  banner3Text: "Peças leves e estilosas para acompanhar a infância."
+  banner3Text: "Peças leves e estilosas para acompanhar a infância.",
+  banner3Image: "assets/prod-menino-laranja.png"
 };
+
+
+const defaultFeedbacks = [
+  { id: 1, name: "Cliente Lilluê", stars: 5, status: "Aprovado", text: "Atendimento muito carinhoso e as peças são lindas!", image: "" },
+  { id: 2, name: "Cliente Lilluê", stars: 5, status: "Aprovado", text: "Chegou tudo certinho, bem embalado e com muito capricho.", image: "" },
+  { id: 3, name: "Cliente Lilluê", stars: 5, status: "Aprovado", text: "Amei a qualidade. Minha filha ficou uma princesa.", image: "" }
+];
+
+let currentFeedbackImage = "";
+
+function getFeedbacks(){
+  const saved = localStorage.getItem("lillue_feedbacks");
+  if(!saved){
+    localStorage.setItem("lillue_feedbacks", JSON.stringify(defaultFeedbacks));
+    return defaultFeedbacks;
+  }
+  try { return JSON.parse(saved); } catch { return defaultFeedbacks; }
+}
+
+function setFeedbacks(feedbacks){
+  localStorage.setItem("lillue_feedbacks", JSON.stringify(feedbacks));
+}
+
+function starsText(count){
+  return "★".repeat(Number(count || 5));
+}
+
+function renderFeedbacks(){
+  const grid = document.getElementById("feedbackGrid");
+  if(!grid) return;
+
+  const approved = getFeedbacks().filter(item => item.status === "Aprovado");
+
+  grid.innerHTML = approved.length ? approved.map(item => `
+    <article class="feedbackCard">
+      ${item.image ? `<img src="${item.image}" alt="${item.name}">` : ""}
+      <span>${starsText(item.stars)}</span>
+      <p>“${item.text}”</p>
+      <strong>${item.name}</strong>
+    </article>
+  `).join("") : `<div class="emptyState">Nenhum feedback aprovado ainda.</div>`;
+}
+
+function renderFeedbackAdmin(){
+  const grid = document.getElementById("feedbackAdminGrid");
+  if(!grid) return;
+
+  const filter = document.getElementById("feedbackAdminFilter")?.value || "todos";
+  const feedbacks = getFeedbacks();
+  const filtered = filter === "todos" ? feedbacks : feedbacks.filter(item => item.status === filter);
+
+  grid.innerHTML = filtered.length ? filtered.map(item => {
+    const index = feedbacks.findIndex(f => f.id === item.id);
+    return `
+      <article class="feedbackAdminCard">
+        <div class="feedbackAdminTop">
+          ${item.image ? `<img src="${item.image}" alt="${item.name}">` : `<div class="feedbackNoImage">💬</div>`}
+          <div>
+            <span class="statusPill">${item.status}</span>
+            <h3>${item.name}</h3>
+            <small>${starsText(item.stars)}</small>
+          </div>
+        </div>
+        <p>“${item.text}”</p>
+        <div class="adminProductActions">
+          <button class="actionBtn edit" onclick="loadFeedbackForEdit(${index})">Editar</button>
+          <button class="actionBtn edit" onclick="toggleFeedbackStatus(${index})">${item.status === "Aprovado" ? "Ocultar" : "Aprovar"}</button>
+          <button class="actionBtn delete" onclick="deleteFeedback(${index})">Excluir</button>
+        </div>
+      </article>
+    `;
+  }).join("") : `<div class="emptyState">Nenhum feedback encontrado.</div>`;
+}
+
+function clearFeedbackForm(){
+  const form = document.getElementById("feedbackForm");
+  if(!form) return;
+
+  form.reset();
+  document.getElementById("feedbackEditingIndex").value = "";
+  document.getElementById("feedbackSaveBtn").textContent = "Salvar feedback";
+  document.getElementById("feedbackCancelBtn").style.display = "none";
+  currentFeedbackImage = "";
+  const preview = document.getElementById("feedbackPreview");
+  if(preview) preview.innerHTML = "Sem foto";
+}
+
+function loadFeedbackForEdit(index){
+  const feedbacks = getFeedbacks();
+  const item = feedbacks[index];
+  if(!item) return;
+
+  document.getElementById("feedbackEditingIndex").value = index;
+  document.getElementById("feedbackName").value = item.name;
+  document.getElementById("feedbackStars").value = item.stars;
+  document.getElementById("feedbackStatus").value = item.status;
+  document.getElementById("feedbackTextInput").value = item.text;
+  document.getElementById("feedbackSaveBtn").textContent = "Salvar alterações";
+  document.getElementById("feedbackCancelBtn").style.display = "inline-flex";
+
+  currentFeedbackImage = item.image || "";
+  const preview = document.getElementById("feedbackPreview");
+  if(preview){
+    preview.innerHTML = currentFeedbackImage
+      ? `<div class="feedbackPreviewItem"><img src="${currentFeedbackImage}" alt="${item.name}"><button type="button" onclick="removeFeedbackImage()">×</button></div>`
+      : "Sem foto";
+  }
+
+  document.getElementById("feedbacks-admin")?.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function removeFeedbackImage(){
+  currentFeedbackImage = "";
+  const preview = document.getElementById("feedbackPreview");
+  if(preview) preview.innerHTML = "Sem foto";
+}
+
+function deleteFeedback(index){
+  const feedbacks = getFeedbacks();
+  if(!feedbacks[index]) return;
+  if(!confirm("Excluir este feedback?")) return;
+
+  feedbacks.splice(index, 1);
+  setFeedbacks(feedbacks);
+  renderFeedbackAdmin();
+  renderFeedbacks();
+}
+
+function toggleFeedbackStatus(index){
+  const feedbacks = getFeedbacks();
+  if(!feedbacks[index]) return;
+
+  feedbacks[index].status = feedbacks[index].status === "Aprovado" ? "Pendente" : "Aprovado";
+  setFeedbacks(feedbacks);
+  renderFeedbackAdmin();
+  renderFeedbacks();
+}
+
+function setupFeedbackAdmin(){
+  const form = document.getElementById("feedbackForm");
+  if(!form) return;
+
+  const imageInput = document.getElementById("feedbackImageInput");
+  const preview = document.getElementById("feedbackPreview");
+
+  imageInput?.addEventListener("change", () => {
+    const file = imageInput.files[0];
+    if(!file) return;
+
+    const reader = new FileReader();
+    reader.onload = e => {
+      currentFeedbackImage = e.target.result;
+      if(preview){
+        preview.innerHTML = `<div class="feedbackPreviewItem"><img src="${currentFeedbackImage}" alt="Prévia"><button type="button" onclick="removeFeedbackImage()">×</button></div>`;
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const feedbacks = getFeedbacks();
+    const editingIndex = document.getElementById("feedbackEditingIndex").value;
+
+    const feedback = {
+      id: editingIndex !== "" ? feedbacks[Number(editingIndex)].id : Date.now(),
+      name: document.getElementById("feedbackName").value,
+      stars: Number(document.getElementById("feedbackStars").value),
+      status: document.getElementById("feedbackStatus").value,
+      text: document.getElementById("feedbackTextInput").value,
+      image: currentFeedbackImage
+    };
+
+    if(editingIndex !== ""){
+      feedbacks[Number(editingIndex)] = feedback;
+      alert("Feedback atualizado com sucesso!");
+    } else {
+      feedbacks.unshift(feedback);
+      alert("Feedback salvo com sucesso!");
+    }
+
+    setFeedbacks(feedbacks);
+    clearFeedbackForm();
+    renderFeedbackAdmin();
+    renderFeedbacks();
+  });
+
+  document.getElementById("feedbackCancelBtn")?.addEventListener("click", clearFeedbackForm);
+  document.getElementById("feedbackAdminFilter")?.addEventListener("change", renderFeedbackAdmin);
+
+  document.getElementById("resetFeedbacksBtn")?.addEventListener("click", () => {
+    if(confirm("Restaurar feedbacks de exemplo?")){
+      setFeedbacks(defaultFeedbacks);
+      clearFeedbackForm();
+      renderFeedbackAdmin();
+      renderFeedbacks();
+    }
+  });
+}
 
 let currentImagesData = [];
 let currentImageData = "";
@@ -89,6 +292,7 @@ function loadContentAdmin(){
     const input = document.getElementById(id);
     if(input) input.value = settings[key] || "";
   });
+  
 }
 function saveSettingsFromIds(ids){
   const settings = getSiteSettings();
@@ -205,12 +409,62 @@ function changeCartQty(id, size, delta){
   else setCart(cart);
   renderCart();
 }
+
+function getCheckoutData(){
+  return {
+    name: (document.getElementById("clientName")?.value || "").trim(),
+    city: (document.getElementById("clientCity")?.value || "").trim(),
+    delivery: document.getElementById("deliveryType")?.value || "",
+    address: (document.getElementById("clientAddress")?.value || "").trim(),
+    payment: document.getElementById("paymentType")?.value || "Não informado",
+    note: (document.getElementById("clientNote")?.value || "").trim()
+  };
+}
+
+function validateCheckout(cart){
+  const data = getCheckoutData();
+  if(!cart.length) return { ok:false, message:"Adicione uma peça na sacola." };
+  if(!data.name) return { ok:false, message:"Informe o nome do cliente." };
+  if(!data.city) return { ok:false, message:"Informe a cidade." };
+  if(!data.delivery) return { ok:false, message:"Selecione entrega ou retirada." };
+  if(data.delivery === "Entrega" && !data.address) return { ok:false, message:"Informe o endereço para entrega." };
+  return { ok:true, message:"Tudo certo para enviar." };
+}
+
+function updateAddressVisibility(){
+  const delivery = document.getElementById("deliveryType")?.value || "";
+  const addressField = document.getElementById("addressField");
+  if(addressField){
+    addressField.style.display = delivery === "Entrega" ? "block" : "none";
+  }
+}
+
+function saveCheckoutData(){
+  const data = getCheckoutData();
+  localStorage.setItem("lillue_checkout", JSON.stringify(data));
+}
+
+function loadCheckoutData(){
+  try{
+    const data = JSON.parse(localStorage.getItem("lillue_checkout") || "{}");
+    if(document.getElementById("clientName")) document.getElementById("clientName").value = data.name || "";
+    if(document.getElementById("clientCity")) document.getElementById("clientCity").value = data.city || "";
+    if(document.getElementById("deliveryType")) document.getElementById("deliveryType").value = data.delivery || "";
+    if(document.getElementById("clientAddress")) document.getElementById("clientAddress").value = data.address || "";
+    if(document.getElementById("paymentType")) document.getElementById("paymentType").value = data.payment || "Não informado";
+    if(document.getElementById("clientNote")) document.getElementById("clientNote").value = data.note || "";
+  } catch {}
+  updateAddressVisibility();
+}
+
 function renderCart(){
   const cart = getCart();
   const count = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
   const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 0), 0);
+
   const countEl = document.getElementById("cartCount");
   if(countEl) countEl.textContent = count;
+
   const itemsEl = document.getElementById("cartItems");
   if(itemsEl){
     itemsEl.innerHTML = cart.length ? cart.map(item => `
@@ -229,36 +483,52 @@ function renderCart(){
         </div>
       </div>`).join("") : `<div class="emptyCart">Sua sacola está vazia.<br>Escolha uma peça no catálogo.</div>`;
   }
+
   const totalEl = document.getElementById("cartTotal");
   if(totalEl) totalEl.textContent = `Total: ${money(total)}`;
+
+  updateAddressVisibility();
+  saveCheckoutData();
+
+  const data = getCheckoutData();
+  const validation = validateCheckout(cart);
   const whatsapp = document.getElementById("sendCartWhatsapp");
+
   if(whatsapp){
-    if(cart.length){
-      const name = document.getElementById("clientName")?.value || "Não informado";
-      const city = document.getElementById("clientCity")?.value || "Não informado";
-      const delivery = document.getElementById("deliveryType")?.value || "Não informado";
-      const payment = document.getElementById("paymentType")?.value || "Não informado";
-      const note = document.getElementById("clientNote")?.value || "Sem observação";
+    if(validation.ok){
       const lines = cart.map((item, i) => `${i+1}. ${item.qty}x ${item.name} - Tam: ${item.selectedSize} - ${money(item.price)}`);
+      const addressLine = data.delivery === "Entrega" ? `🏠 Endereço: ${data.address}\n` : "";
+      const noteLine = data.note ? data.note : "Sem observação";
+
       const message = encodeURIComponent(`Olá, Lilluê Kids! 💕
-Vim pelo site e montei minha sacola:
+
+Vim pelo site e gostaria de finalizar este pedido:
 
 ${lines.join("\n")}
 
 💰 Total aproximado: ${money(total)}
 
-👤 Nome: ${name}
-📍 Cidade: ${city}
-🚚 Entrega/retirada: ${delivery}
-💳 Pagamento preferido: ${payment}
-📝 Observação: ${note}
+👤 Nome: ${data.name}
+📍 Cidade: ${data.city}
+🚚 Opção: ${data.delivery}
+${addressLine}💳 Pagamento preferido: ${data.payment}
+📝 Observação: ${noteLine}
 
-Pode confirmar a disponibilidade dos tamanhos e me ajudar a finalizar?`);
+Pode confirmar a disponibilidade dos tamanhos e me passar os próximos passos?`);
+
       whatsapp.href = `https://wa.me/${WHATSAPP}?text=${message}`;
       whatsapp.classList.remove("disabled");
-    } else { whatsapp.href = "#"; whatsapp.classList.add("disabled"); }
+      whatsapp.textContent = "Enviar sacola no WhatsApp";
+      whatsapp.title = "";
+    } else {
+      whatsapp.href = "#";
+      whatsapp.classList.add("disabled");
+      whatsapp.textContent = validation.message;
+      whatsapp.title = validation.message;
+    }
   }
 }
+
 function openCart(){ document.getElementById("cartDrawer")?.classList.add("open"); document.getElementById("cartBackdrop")?.classList.add("open"); }
 function closeCart(){ document.getElementById("cartDrawer")?.classList.remove("open"); document.getElementById("cartBackdrop")?.classList.remove("open"); }
 
@@ -385,6 +655,35 @@ function clearForm(){
   const preview = document.getElementById("preview"); if(preview) preview.innerHTML = "Clique para enviar<br>uma ou mais imagens";
   currentImageData = ""; currentImagesData = [];
 }
+
+function renderProductImagePreview(){
+  const preview = document.getElementById("preview");
+  if(!preview) return;
+
+  if(!currentImagesData.length){
+    preview.innerHTML = "Clique para enviar<br>uma ou mais imagens";
+    return;
+  }
+
+  preview.innerHTML = `
+    <div class="previewGrid removablePreview">
+      ${currentImagesData.map((src, index) => `
+        <div class="previewItem">
+          <img src="${src}" alt="Foto ${index + 1}">
+          <button type="button" onclick="removeProductImage(${index})" aria-label="Excluir foto">×</button>
+          ${index === 0 ? '<span>Principal</span>' : ''}
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function removeProductImage(index){
+  currentImagesData.splice(index, 1);
+  currentImageData = currentImagesData[0] || "";
+  renderProductImagePreview();
+}
+
 function loadProductForEdit(index){
   const products = getProducts(); const p = products[index]; if(!p) return;
   document.getElementById("editingIndex").value = index;
@@ -395,7 +694,7 @@ function loadProductForEdit(index){
   const cancelBtn = document.getElementById("cancelEditBtn"); if(cancelBtn) cancelBtn.style.display = "inline-flex";
   const preview = document.getElementById("preview");
   currentImagesData = p.images || [p.image]; currentImageData = p.image;
-  if(preview) preview.innerHTML = `<div class="previewGrid">${currentImagesData.map(src => `<img src="${src}" alt="${p.name}">`).join("")}</div>`;
+  renderProductImagePreview();
   document.getElementById("cadastro")?.scrollIntoView({behavior:"smooth", block:"start"});
 }
 function deleteProduct(index){
@@ -403,6 +702,71 @@ function deleteProduct(index){
   if(!confirm(`Excluir "${products[index].name}"?`)) return;
   products.splice(index, 1); setProducts(products); renderAdmin(); renderProducts();
 }
+
+
+
+function removeBannerImage(key, previewId){
+  const settings = getSiteSettings();
+  settings[key] = "";
+  setSiteSettings(settings);
+
+  const preview = document.getElementById(previewId);
+  if(preview) preview.innerHTML = "Sem imagem";
+
+  applySiteSettings();
+}
+
+function loadBannerPreviews(){
+  const settings = getSiteSettings();
+  [
+    ["banner1Preview", "banner1Image"],
+    ["banner2Preview", "banner2Image"],
+    ["banner3Preview", "banner3Image"]
+  ].forEach(([previewId, key]) => {
+    const preview = document.getElementById(previewId);
+    if(preview && settings[key]){
+      preview.innerHTML = `
+        <div class="bannerPreviewItem">
+          <img src="${settings[key]}" alt="Prévia do banner">
+          <button type="button" onclick="removeBannerImage('${key}', '${previewId}')" aria-label="Excluir imagem">×</button>
+        </div>
+      `;
+    }
+  });
+}
+
+function setupBannerImageInput(inputId, key, previewId){
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(previewId);
+  if(!input) return;
+
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+    if(!file) return;
+
+    const reader = new FileReader();
+    reader.onload = e => {
+      const settings = getSiteSettings();
+      settings[key] = e.target.result;
+      setSiteSettings(settings);
+      if(preview) preview.innerHTML = `
+        <div class="bannerPreviewItem">
+          <img src="${settings[key]}" alt="Prévia do banner">
+          <button type="button" onclick="removeBannerImage('${key}', '${previewId}')" aria-label="Excluir imagem">×</button>
+        </div>
+      `;
+      applySiteSettings();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function setupBannerUploads(){
+  setupBannerImageInput("banner1ImageInput", "banner1Image", "banner1Preview");
+  setupBannerImageInput("banner2ImageInput", "banner2Image", "banner2Preview");
+  setupBannerImageInput("banner3ImageInput", "banner3Image", "banner3Preview");
+}
+
 
 function initBannerCarousel(){
   const banners = document.querySelectorAll(".siteBanner");
@@ -453,7 +817,7 @@ document.addEventListener("DOMContentLoaded", () => {
     alert("Banners salvos com sucesso!");
   });
   document.getElementById("resetContentBtn")?.addEventListener("click", () => {
-    if(confirm("Restaurar textos originais do site?")){ setSiteSettings(defaultSiteSettings); loadContentAdmin(); applySiteSettings(); alert("Textos restaurados."); }
+    if(confirm("Restaurar textos originais do site?")){ setSiteSettings(defaultSiteSettings); loadContentAdmin(); applySiteSettings(); alert("Textos e banners restaurados."); }
   });
 
   document.getElementById("productModalClose")?.addEventListener("click", closeProductModal);
@@ -462,7 +826,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("cartFloat")?.addEventListener("click", openCart);
   document.getElementById("cartClose")?.addEventListener("click", closeCart);
   document.getElementById("cartBackdrop")?.addEventListener("click", closeCart);
-  document.querySelectorAll("#clientName,#clientCity,#deliveryType,#paymentType,#clientNote").forEach(el => el?.addEventListener("input", renderCart));
+  loadCheckoutData();
+  document.querySelectorAll("#clientName,#clientCity,#deliveryType,#clientAddress,#paymentType,#clientNote").forEach(el => {
+    el?.addEventListener("input", renderCart);
+    el?.addEventListener("change", renderCart);
+  });
   document.getElementById("clearCart")?.addEventListener("click", () => { if(confirm("Limpar todos os itens da sacola?")){ setCart([]); renderCart(); } });
 
   const imageInput = document.getElementById("imageInput"), preview = document.getElementById("preview");
@@ -476,7 +844,7 @@ document.addEventListener("DOMContentLoaded", () => {
         reader.readAsDataURL(file);
       }))).then(images => {
         currentImagesData = images; currentImageData = images[0];
-        preview.innerHTML = `<div class="previewGrid">${images.map(src => `<img src="${src}" alt="Prévia">`).join("")}</div>`;
+        renderProductImagePreview();
       });
     });
   }

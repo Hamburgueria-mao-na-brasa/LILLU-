@@ -77,7 +77,7 @@
     <section class="section bannerSection" id="destaques">
       <div class="bannerCarousel" id="bannerCarousel">
         <article class="siteBanner active" data-banner="0">
-          <div>
+          <div class="bannerText">
             <span data-setting="banner1Tag">✨ Novidades da semana</span>
             <h2 data-setting="banner1Title">Peças delicadas para vestir momentos especiais.</h2>
             <p data-setting="banner1Text">Confira os lançamentos da Lilluê Kids e monte sua sacola com carinho.</p>
@@ -85,7 +85,7 @@
           </div>
         </article>
         <article class="siteBanner" data-banner="1">
-          <div>
+          <div class="bannerText">
             <span data-setting="banner2Tag">🎀 Coleção meninas</span>
             <h2 data-setting="banner2Title">Charme, conforto e delicadeza em cada detalhe.</h2>
             <p data-setting="banner2Text">Vestidos e conjuntos selecionados para encantar.</p>
@@ -93,7 +93,7 @@
           </div>
         </article>
         <article class="siteBanner" data-banner="2">
-          <div>
+          <div class="bannerText">
             <span data-setting="banner3Tag">⭐ Coleção meninos</span>
             <h2 data-setting="banner3Title">Conforto para pequenos aventureiros.</h2>
             <p data-setting="banner3Text">Peças leves e estilosas para acompanhar a infância.</p>
@@ -246,11 +246,7 @@
         <h2 data-setting="feedbackTitle">Quem compra, se encanta</h2>
         <p data-setting="feedbackText">Espaço para depoimentos, fotos de clientes e prints de elogios.</p>
       </div>
-      <div class="feedbackGrid">
-        <article><span>★★★★★</span><p>“Atendimento muito carinhoso e as peças são lindas!”</p><strong>Cliente Lilluê</strong></article>
-        <article><span>★★★★★</span><p>“Chegou tudo certinho, bem embalado e com muito capricho.”</p><strong>Cliente Lilluê</strong></article>
-        <article><span>★★★★★</span><p>“Amei a qualidade. Minha filha ficou uma princesa.”</p><strong>Cliente Lilluê</strong></article>
-      </div>
+      <div class="feedbackGrid" id="feedbackGrid"></div>
     </section>
   </main>
 
@@ -285,21 +281,33 @@
     </div>
     <div class="cartItems" id="cartItems"></div>
 
+    
     <div class="checkoutFields">
-      <h4>Dados para atendimento</h4>
-      <label>Nome
-        <input type="text" id="clientName" placeholder="Seu nome">
+      <div class="checkoutTitle">
+        <h4>Dados para finalizar</h4>
+        <p>Preencha para enviar o pedido organizado no WhatsApp.</p>
+      </div>
+
+      <label>Nome do cliente *
+        <input type="text" id="clientName" placeholder="Digite seu nome">
       </label>
-      <label>Cidade
+
+      <label>Cidade *
         <input type="text" id="clientCity" placeholder="Ex: Mineiros-GO">
       </label>
-      <label>Entrega ou retirada
+
+      <label>Entrega ou retirada *
         <select id="deliveryType">
-          <option value="Não informado">Selecionar</option>
+          <option value="">Selecionar</option>
           <option value="Retirada">Retirada</option>
           <option value="Entrega">Entrega</option>
         </select>
       </label>
+
+      <label class="addressField" id="addressField">Endereço para entrega
+        <input type="text" id="clientAddress" placeholder="Rua, número, bairro">
+      </label>
+
       <label>Forma de pagamento preferida
         <select id="paymentType">
           <option value="Não informado">Selecionar</option>
@@ -308,14 +316,15 @@
           <option value="Dinheiro">Dinheiro</option>
         </select>
       </label>
+
       <label>Observação
-        <textarea id="clientNote" placeholder="Ex: preciso para presente, confirmar medidas..."></textarea>
+        <textarea id="clientNote" placeholder="Ex: confirmar medidas, presente, horário de retirada..."></textarea>
       </label>
     </div>
 
     <div class="cartFooter">
       <strong id="cartTotal">R$ 0,00</strong>
-      <a class="btn primary full" id="sendCartWhatsapp" target="_blank" href="#">Enviar pedido no WhatsApp</a>
+      <a class="btn primary full disabled" id="sendCartWhatsapp" target="_blank" href="#">Enviar sacola no WhatsApp</a>
       <button class="btn ghost full" id="clearCart">Limpar sacola</button>
     </div>
   </aside>
