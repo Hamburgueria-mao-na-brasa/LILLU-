@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Pro | Lilluê Kids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="adminBody adminProBody">
+  <aside class="sidebar proSidebar">
+    <div class="adminLogoBox">
+      <img src="assets/logo.png" alt="Lilluê Kids" />
+      <span>Painel Admin</span>
+    </div>
+
+    <nav class="sideNav">
+      <a class="sideActive" href="#dashboard">📊 Dashboard</a>
+      <a href="#produtos">📦 Produtos</a>
+      <a href="#conteudo">✍️ Conteúdo do site</a>
+      <a href="#banners">🖼️ Banners</a>
+      <a href="#cadastro">➕ Novo produto</a>
+      <a href="#categorias">🗂 Categorias</a>
+      <a href="#pedidos">🛒 Pedidos</a>
+      <a href="#configuracoes">⚙️ Configurações</a>
+      <a href="index.html">🏠 Ver site</a>
+    </nav>
+
+    <div class="sidebarHelp">
+      <strong>Protótipo local</strong>
+      <p>Os produtos ficam salvos no navegador para apresentação.</p>
+    </div>
+  </aside>
+
+  <main class="adminMain proAdminMain">
+    <section class="adminHero" id="dashboard">
+      <div>
+        <span class="eyebrow">Painel administrativo</span>
+        <h1>Gestão da Lilluê Kids</h1>
+        <p>Controle produtos, categorias, status das peças e informações principais da loja.</p>
+      </div>
+      <div class="adminHeroActions">
+        <a href="index.html" class="btn ghost">Ver site</a>
+        <a href="#cadastro" class="btn primary">Adicionar produto</a>
+      </div>
+    </section>
+
+    <section class="adminStats proStats">
+      <div>
+        <span class="statIcon">📦</span>
+        <strong id="statTotal">0</strong>
+        <small>Total de produtos</small>
+      </div>
+      <div>
+        <span class="statIcon">🎀</span>
+        <strong id="statMeninas">0</strong>
+        <small>Peças meninas</small>
+      </div>
+      <div>
+        <span class="statIcon">⭐</span>
+        <strong id="statMeninos">0</strong>
+        <small>Peças meninos</small>
+      </div>
+      <div>
+        <span class="statIcon">🏷️</span>
+        <strong id="statPromo">0</strong>
+        <small>Promoções</small>
+      </div>
+    </section>
+
+
+
+    <section class="adminPanel bannerAdminPanel" id="banners">
+      <div class="panelHead">
+        <div>
+          <span class="eyebrow">Banners</span>
+          <h2>Banners editáveis da home</h2>
+          <p>Altere as chamadas principais que aparecem no carrossel do site.</p>
+        </div>
+      </div>
+
+      <form class="bannerForm" id="bannerForm">
+        <div class="bannerEditCard">
+          <h3>Banner 1</h3>
+          <label>Etiqueta <input type="text" id="settingBanner1Tag"></label>
+          <label>Título <input type="text" id="settingBanner1Title"></label>
+          <label>Texto <textarea id="settingBanner1Text"></textarea></label>
+        </div>
+
+        <div class="bannerEditCard">
+          <h3>Banner 2</h3>
+          <label>Etiqueta <input type="text" id="settingBanner2Tag"></label>
+          <label>Título <input type="text" id="settingBanner2Title"></label>
+          <label>Texto <textarea id="settingBanner2Text"></textarea></label>
+        </div>
+
+        <div class="bannerEditCard">
+          <h3>Banner 3</h3>
+          <label>Etiqueta <input type="text" id="settingBanner3Tag"></label>
+          <label>Título <input type="text" id="settingBanner3Title"></label>
+          <label>Texto <textarea id="settingBanner3Text"></textarea></label>
+        </div>
+
+        <button class="btn primary full" type="submit">Salvar banners</button>
+      </form>
+    </section>
+
+
+    <section class="adminPanel contentAdminPanel" id="conteudo">
+      <div class="panelHead">
+        <div>
+          <span class="eyebrow">Conteúdo do site</span>
+          <h2>Textos editáveis</h2>
+          <p>Altere os textos principais da home, história, catálogo, novidades, tamanhos e feedbacks.</p>
+        </div>
+        <button class="btn ghost" id="resetContentBtn" type="button">Restaurar textos</button>
+      </div>
+
+      <form class="contentForm" id="contentForm">
+        <div class="contentGroup">
+          <h3>Início</h3>
+          <label>Título principal
+            <input type="text" id="settingHeroTitle">
+          </label>
+          <label>Texto principal
+            <textarea id="settingHeroText"></textarea>
+          </label>
+        </div>
+
+        <div class="contentGroup">
+          <h3>Nossa História</h3>
+          <label>Título
+            <input type="text" id="settingStoryTitle">
+          </label>
+          <label>Parágrafo 1
+            <textarea id="settingStoryText1"></textarea>
+          </label>
+          <label>Parágrafo 2
+            <textarea id="settingStoryText2"></textarea>
+          </label>
+        </div>
+
+        <div class="contentGroup">
+          <h3>Seções do site</h3>
+          <label>Título das coleções
+            <input type="text" id="settingCollectionsTitle">
+          </label>
+          <label>Texto das coleções
+            <textarea id="settingCollectionsText"></textarea>
+          </label>
+          <label>Título do catálogo
+            <input type="text" id="settingCatalogTitle">
+          </label>
+          <label>Texto do catálogo
+            <textarea id="settingCatalogText"></textarea>
+          </label>
+          <label>Título das novidades
+            <input type="text" id="settingArrivalsTitle">
+          </label>
+          <label>Texto das novidades
+            <textarea id="settingArrivalsText"></textarea>
+          </label>
+          <label>Título do guia de tamanhos
+            <input type="text" id="settingSizesTitle">
+          </label>
+          <label>Texto do guia de tamanhos
+            <textarea id="settingSizesText"></textarea>
+          </label>
+          <label>Título dos feedbacks
+            <input type="text" id="settingFeedbackTitle">
+          </label>
+          <label>Texto dos feedbacks
+            <textarea id="settingFeedbackText"></textarea>
+          </label>
+        </div>
+
+        <button class="btn primary full" type="submit">Salvar textos do site</button>
+      </form>
+    </section>
+
+
+    <section class="adminPanel" id="produtos">
+      <div class="panelHead">
+        <div>
+          <span class="eyebrow">Produtos</span>
+          <h2>Produtos cadastrados</h2>
+          <p>Pesquise, filtre, edite ou exclua peças do catálogo.</p>
+        </div>
+        <button class="btn danger" id="resetBtn">Restaurar exemplos</button>
+      </div>
+
+      <div class="adminToolbar">
+        <label class="searchBox">
+          🔎
+          <input type="text" id="adminSearch" placeholder="Pesquisar produto..." />
+        </label>
+
+        <select id="adminFilter">
+          <option value="todos">Todas as categorias</option>
+          <option value="meninas">Meninas</option>
+          <option value="meninos">Meninos</option>
+          <option value="bebes">Bebês</option>
+          <option value="promocao">Promoções</option>
+          <option value="novo">Novidades</option>
+          <option value="esgotado">Esgotados</option>
+        </select>
+      </div>
+
+      <div class="adminProductGrid" id="adminProductCards"></div>
+
+      <details class="tableDetails">
+        <summary>Ver tabela completa</summary>
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Imagem</th><th>Nome</th><th>Categoria</th><th>Tamanhos</th><th>Preço</th><th>Status</th><th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="adminProducts"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="adminGrid proAdminGrid">
+      <form class="productForm proProductForm" id="productForm">
+        <div class="formHead" id="cadastro">
+          <div>
+            <span class="eyebrow">Cadastro</span>
+            <h2 id="formTitle">Novo produto</h2>
+          </div>
+          <span id="formMode">Criar item</span>
+        </div>
+
+        <input type="hidden" id="editingIndex" value="" />
+
+        <label>Imagem do produto
+          <input type="file" id="imageInput" accept="image/*" multiple />
+        </label>
+        <div class="preview proPreview" id="preview">Clique para enviar<br>uma ou mais imagens</div>
+
+        <label>Nome do produto
+          <input type="text" id="name" placeholder="Ex: Vestido Bosque Encantado" required />
+        </label>
+
+        <div class="formTwo">
+          <label>Categoria
+            <select id="category" required>
+              <option value="meninas">Meninas</option>
+              <option value="meninos">Meninos</option>
+              <option value="bebes">Bebês</option>
+            </select>
+          </label>
+
+          <label>Status
+            <select id="status">
+              <option value="Disponível">Disponível</option>
+              <option value="Novo">Novo</option>
+              <option value="Promoção">Promoção</option>
+              <option value="Esgotado">Esgotado</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="formTwo formThree">
+          <label>Tamanhos disponíveis
+            <input type="text" id="sizes" placeholder="Ex: 1, 2" required />
+          </label>
+
+          <label>Tamanhos esgotados
+            <input type="text" id="soldOutSizes" placeholder="Ex: 3, 4" />
+          </label>
+
+          <label>Preço
+            <input type="number" id="price" placeholder="89.90" step="0.01" required />
+          </label>
+        </div>
+        <p class="fieldTip">Separe os tamanhos por vírgula. Exemplo: disponíveis <strong>1, 2</strong> e esgotados <strong>3, 4</strong>.</p>
+
+        <label>Descrição
+          <textarea id="desc" placeholder="Descreva a peça, tecido, estilo e detalhes importantes..."></textarea>
+        </label>
+
+        <div class="formActions">
+          <button class="btn primary full" type="submit" id="saveBtn">Salvar produto</button>
+          <button class="btn ghost full" type="button" id="cancelEditBtn" style="display:none;">Cancelar edição</button>
+        </div>
+      </form>
+
+      <div class="adminSidePanels">
+        <section class="miniPanel" id="categorias">
+          <span class="eyebrow">Categorias</span>
+          <h3>Organização do catálogo</h3>
+          <div class="categoryList">
+            <span>🎀 Meninas</span>
+            <span>⭐ Meninos</span>
+            <span>☁️ Bebês</span>
+            <span>🏷️ Promoções</span>
+            <span>✨ Novidades</span>
+          </div>
+        </section>
+
+        <section class="miniPanel" id="pedidos">
+          <span class="eyebrow">Pedidos</span>
+          <h3>Fluxo via WhatsApp</h3>
+          <p>Quando a cliente clicar em uma peça no site, o WhatsApp abre com a mensagem pronta contendo nome da peça e tamanhos.</p>
+        </section>
+
+        <section class="miniPanel" id="configuracoes">
+          <span class="eyebrow">Configurações</span>
+          <h3>Próxima etapa</h3>
+          <p>Depois da aprovação, este painel pode ser conectado ao Supabase com login, banco de dados e upload real das fotos.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
